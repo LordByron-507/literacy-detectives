@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Literacy Detectives</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1a2e4a;
+  --teal:#2a9d8f;
+  --teal-light:#52b8ac;
+  --amber:#e9c46a;
+  --amber-dark:#d4a017;
+  --cream:#fdf8f0;
+  --paper:#fff9ef;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --radius:16px;
+  --radius-sm:10px;
+}
+body{font-family:'Baloo 2',sans-serif;background:var(--cream);color:var(--navy);min-height:100vh;line-height:1.6}
+
+/* NAV */
+nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:800;color:var(--amber);text-decoration:none;letter-spacing:-0.01em}
+.logo-badge{background:var(--amber);color:var(--navy);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0}
+.nav-links{display:flex;gap:2px;list-style:none}
+.nav-links a{font-size:0.82rem;font-weight:700;color:rgba(255,255,255,0.65);text-decoration:none;padding:6px 12px;border-radius:30px;cursor:pointer;transition:all 0.2s;letter-spacing:0.01em}
+.nav-links a:hover,.nav-links a.active{background:rgba(233,196,106,0.2);color:var(--amber)}
+
+/* PAGES */
+.page{display:none;animation:fadeUp 0.3s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{background:var(--navy);padding:3.5rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(233,196,106,0.08) 1px,transparent 1px);background-size:28px 28px}
+.hero-eyebrow{display:inline-block;background:rgba(42,157,143,0.25);color:var(--teal-light);font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:5px 16px;border-radius:30px;margin-bottom:1rem;border:1px solid rgba(42,157,143,0.4)}
+.hero h1{font-size:2.8rem;font-weight:800;color:white;line-height:1.1;margin-bottom:1rem;position:relative;z-index:1}
+.hero h1 em{color:var(--amber);font-style:normal}
+.hero-desc{color:rgba(255,255,255,0.7);font-size:1rem;max-width:540px;margin:0 auto 0.75rem;position:relative;z-index:1}
+.hero-audience{display:inline-block;background:rgba(233,196,106,0.15);border:1px solid rgba(233,196,106,0.3);color:var(--amber);font-size:0.82rem;font-weight:600;padding:4px 14px;border-radius:20px;margin-bottom:1.5rem;position:relative;z-index:1}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:0.95rem;padding:11px 26px;border-radius:30px;border:none;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.2)}
+.btn-primary{background:var(--amber);color:var(--navy)}
+.btn-outline{background:transparent;color:white;border:2px solid rgba(255,255,255,0.35)}
+.btn-outline:hover{border-color:white}
+.btn-teal{background:var(--teal);color:white}
+
+/* CASE FILE BANNER */
+.case-banner{background:var(--amber);padding:0.9rem 2rem;display:flex;align-items:center;justify-content:center;gap:10px}
+.case-banner p{font-size:0.88rem;font-weight:700;color:var(--navy);text-align:center}
+
+/* SECTION */
+.section{padding:2.5rem 2rem;max-width:1000px;margin:0 auto}
+.sec-label{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--teal);margin-bottom:0.4rem}
+.sec-title{font-size:1.75rem;font-weight:800;color:var(--navy);margin-bottom:0.4rem}
+.sec-sub{font-size:0.9rem;color:var(--muted);margin-bottom:1.75rem;max-width:580px}
+
+/* AUDIENCE BOX */
+.audience-box{background:white;border-radius:var(--radius);border:2px solid var(--teal);padding:1.5rem 2rem;margin-bottom:2rem;display:flex;gap:1.25rem;align-items:flex-start}
+.audience-icon{font-size:2.5rem;flex-shrink:0}
+.audience-box h3{font-size:1rem;font-weight:800;color:var(--teal);margin-bottom:0.4rem}
+.audience-box p{font-size:0.88rem;color:var(--muted);line-height:1.6}
+
+/* FEATURE CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.feat-card{background:white;border-radius:var(--radius);padding:1.4rem 1.2rem;border:1.5px solid var(--border);cursor:pointer;transition:all 0.2s;text-align:left}
+.feat-card:hover{border-color:var(--teal);box-shadow:0 6px 20px rgba(42,157,143,0.12);transform:translateY(-2px)}
+.feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:0.9rem}
+.feat-card h3{font-size:0.95rem;font-weight:800;margin-bottom:0.3rem;color:var(--navy)}
+.feat-card p{font-size:0.8rem;color:var(--muted);line-height:1.5}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{background:white;border-radius:var(--radius);padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:1rem;border-left:4px solid var(--teal)}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--teal);color:white;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step h4{font-size:0.97rem;font-weight:800;margin-bottom:3px;color:var(--navy)}
+.step p{font-size:0.84rem;color:var(--muted);line-height:1.5}
+.step-example{background:var(--cream);border-radius:var(--radius-sm);padding:8px 12px;margin-top:8px;font-size:0.8rem;color:var(--navy);font-family:'Patrick Hand',cursive;border-left:3px solid var(--amber)}
+
+/* VIDEO EMBED */
+.video-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:var(--radius);margin:1rem 0}
+.video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:var(--radius)}
+.video-caption{font-size:0.78rem;color:var(--muted);margin-top:6px;text-align:center}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:2rem}
+
+/* IMAGE CARD */
+.img-card{background:white;border-radius:var(--radius);overflow:hidden;border:1.5px solid var(--border)}
+.img-placeholder{height:160px;display:flex;align-items:center;justify-content:center;font-size:4rem;flex-direction:column;gap:8px}
+.img-caption-box{padding:0.9rem 1rem;border-top:1.5px solid var(--border)}
+.img-caption-box h4{font-size:0.9rem;font-weight:800;margin-bottom:3px}
+.img-caption-box p{font-size:0.78rem;color:var(--muted)}
+.img-credit{font-size:0.7rem;color:var(--muted);margin-top:6px;font-style:italic}
+
+/* RESOURCES */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.res-card{background:white;border-radius:var(--radius);padding:1.1rem 1.2rem;border:1.5px solid var(--border);text-decoration:none;color:inherit;display:flex;align-items:flex-start;gap:12px;transition:all 0.2s}
+.res-card:hover{border-color:var(--teal);box-shadow:0 4px 16px rgba(42,157,143,0.1);transform:translateY(-2px)}
+.res-ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.res-card h4{font-size:0.88rem;font-weight:800;margin-bottom:3px;color:var(--navy)}
+.res-card p{font-size:0.78rem;color:var(--muted);line-height:1.4}
+.res-tag{display:inline-block;font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:5px;letter-spacing:0.04em;text-transform:uppercase}
+
+/* QUIZ */
+.quiz-wrap{max-width:620px;margin:0 auto}
+.quiz-card{background:white;border-radius:var(--radius);padding:2rem;border:2px solid var(--border)}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.quiz-badge{background:var(--navy);color:var(--amber);font-size:0.78rem;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:0.05em}
+.progress-bar{height:6px;background:#e5e7eb;border-radius:10px;margin-bottom:1.5rem;overflow:hidden}
+.progress-fill{height:100%;background:var(--teal);border-radius:10px;transition:width 0.4s ease}
+.quiz-emoji{font-size:2.5rem;text-align:center;margin-bottom:0.75rem}
+.quiz-q{font-size:1.05rem;font-weight:700;text-align:center;margin-bottom:1.5rem;color:var(--navy);line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{background:white;border:2px solid var(--border);border-radius:12px;padding:11px 16px;font-family:'Baloo 2',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;text-align:left;color:var(--navy);transition:all 0.15s}
+.quiz-opt:hover{border-color:var(--teal);background:#f0faf8}
+.quiz-opt.correct{border-color:#059669;background:#d1fae5;color:#065f46}
+.quiz-opt.wrong{border-color:#dc2626;background:#fee2e2;color:#991b1b}
+.quiz-feedback{margin-top:1.25rem;padding:12px 16px;border-radius:12px;font-size:0.88rem;font-weight:700;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.good{background:#d1fae5;color:#065f46}
+.quiz-feedback.bad{background:#fee2e2;color:#991b1b}
+.quiz-nav{margin-top:1.25rem;text-align:center;display:none}
+.quiz-score{text-align:center;padding:2rem}
+.quiz-score .score-num{font-size:3.5rem;font-weight:800;color:var(--teal);display:block}
+.quiz-score p{color:var(--muted);margin:0.5rem 0 1.5rem}
+
+/* ACTIVITY */
+.activity-card{background:white;border-radius:var(--radius);padding:1.5rem;border:2px dashed var(--amber);margin-bottom:1.25rem}
+.activity-card h4{font-weight:800;font-size:0.97rem;margin-bottom:0.4rem;color:var(--navy)}
+.activity-card p{font-size:0.86rem;color:var(--muted);margin-bottom:0.75rem;line-height:1.5}
+.activity-steps{list-style:none;display:flex;flex-direction:column;gap:6px}
+.activity-steps li{font-size:0.84rem;color:var(--navy);display:flex;gap:8px;align-items:flex-start}
+.activity-steps li::before{content:'→';color:var(--teal);font-weight:800;flex-shrink:0}
+
+/* SIFT BOX */
+.sift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:1.5rem 0}
+.sift-card{background:var(--navy);border-radius:var(--radius);padding:1.2rem 1rem;text-align:center}
+.sift-letter{font-size:2rem;font-weight:800;color:var(--amber);font-family:'Baloo 2',sans-serif;line-height:1}
+.sift-word{font-size:0.78rem;font-weight:700;color:var(--teal-light);margin:4px 0}
+.sift-desc{font-size:0.74rem;color:rgba(255,255,255,0.65);line-height:1.4}
+
+/* GLOSSARY */
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gloss-card{background:white;border-radius:var(--radius-sm);padding:1rem 1.25rem;border-left:4px solid var(--amber)}
+.gloss-word{font-weight:800;font-size:1rem;color:var(--amber-dark);margin-bottom:3px}
+.gloss-def{font-size:0.83rem;color:var(--muted);line-height:1.5}
+
+/* CITE BOX */
+.cite-box{background:var(--cream);border-radius:var(--radius-sm);padding:0.75rem 1rem;border-left:3px solid var(--teal);margin-top:6px}
+.cite-box p{font-size:0.72rem;color:var(--muted);font-style:italic}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.about-card{background:white;border-radius:var(--radius);padding:1.4rem;border:1.5px solid var(--border)}
+.about-card h4{font-weight:800;color:var(--teal);margin-bottom:0.5rem}
+.about-card p{font-size:0.85rem;color:var(--muted);line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,0.55);text-align:center;padding:2rem;font-size:0.8rem;margin-top:3rem}
+footer strong{color:var(--amber)}
+footer a{color:var(--teal-light);text-decoration:none}
+
+/* COLOR HELPERS */
+.bg-teal{background:#e6f6f4}
+.bg-amber{background:#fef9e7}
+.bg-navy{background:#e8ecf1}
+.bg-pink{background:#fde8f0}
+.bg-green{background:#e8f8f0}
+
+@media(max-width:580px){
+  .hero h1{font-size:1.9rem}
+  .nav-links{display:none}
+  .sift-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#" onclick="showPage('home')">
+    <div class="logo-badge">🔍</div>
+    Literacy Detectives
+  </a>
+  <ul class="nav-links">
+    <li><a class="active" id="nav-home" onclick="showPage('home')">Home</a></li>
+    <li><a id="nav-about" onclick="showPage('about')">About</a></li>
+    <li><a id="nav-skills" onclick="showPage('skills')">Skills</a></li>
+    <li><a id="nav-resources" onclick="showPage('resources')">Resources</a></li>
+    <li><a id="nav-activities" onclick="showPage('activities')">Activities</a></li>
+    <li><a id="nav-quiz" onclick="showPage('quiz')">Detective Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-dots"></div>
+    <div class="hero-eyebrow">🕵️ Information Literacy Website</div>
+    <h1>Welcome to<br><em>Literacy Detectives!</em></h1>
+    <p class="hero-desc">Your mission: learn how to find real information, spot fakes, and use what you know to become a super-smart reader and researcher!</p>
+    <div class="hero-audience">👦👧 Designed for Grades K–5 (Ages 5–11)</div>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="showPage('skills')">Start Your Mission 🚀</button>
+      <button class="btn btn-outline" onclick="showPage('quiz')">Take the Detective Quiz 🧠</button>
+    </div>
+  </div>
+  <div class="case-banner">
+    <p>🗂️ <strong>Your Case File:</strong> Not everything you read or see is true. Real detectives check the facts — and so can you!</p>
+  </div>
+  <div class="section">
+    <div class="sec-label">What You'll Learn</div>
+    <div class="sec-title">Choose Your Mission</div>
+    <div class="sec-sub">Each section of this site will train you in a different detective skill. Pick one to get started!</div>
+    <div class="card-grid">
+      <div class="feat-card" onclick="showPage('about')">
+        <div class="feat-icon bg-navy">🎯</div>
+        <h3>About This Site</h3>
+        <p>Find out who this website is for and why information literacy matters for kids.</p>
+      </div>
+      <div class="feat-card" onclick="showPage('skills')">
+        <div class="feat-icon bg-teal">🔍</div>
+        <h3>Detective Skills</h3>
+        <p>Learn the 5-step method for finding, checking, and using information the right way.</p>
+      </div>
+      <div class="feat-card" onclick="showPage('resources')">
+        <div class="feat-icon bg-amber">📚</div>
+        <h3>Resource Library</h3>
+        <p>Explore safe websites, videos, and tools hand-picked for young learners.</p>
+      </div>
+      <div class="feat-card" onclick="showPage('activities')">
+        <div class="feat-icon bg-green">✏️</div>
+        <h3>Practice Activities</h3>
+        <p>Try fun exercises to sharpen your detective skills in real situations.</p>
+      </div>
+      <div class="feat-card" onclick="showPage('quiz')">
+        <div class="feat-icon bg-pink">🏅</div>
+        <h3>Detective Quiz</h3>
+        <p>Answer 6 questions to test your skills and earn your detective badge!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="section">
+    <div class="sec-label">Purpose & Audience</div>
+    <div class="sec-title">About Literacy Detectives</div>
+    <div class="sec-sub">Understanding who this site is for and why information literacy matters.</div>
+    <div class="audience-box">
+      <div class="audience-icon">👧👦</div>
+      <div>
+        <h3>Target Audience: Children in Grades K–5 (Ages 5–11)</h3>
+        <p>Literacy Detectives is designed specifically for early learners in Kindergarten through Grade 5. Children at this stage are beginning to use the internet, encounter books and media, and form habits around how they find and trust information. This is the perfect time to build strong, lifelong information literacy skills in a fun and accessible way.</p>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h4>🎯 Why This Site Exists</h4>
+        <p>Children ages 5–11 are curious, active learners who increasingly use digital tools for schoolwork and entertainment. Yet many lack the skills to tell reliable information from unreliable content. This website provides age-appropriate strategies, examples, and interactive practice so young learners can build confidence as information users.</p>
+      </div>
+      <div class="about-card">
+        <h4>📖 What Information Literacy Means for Kids</h4>
+        <p>Information literacy for young children means learning to ask good questions, choose safe and trustworthy sources, identify facts vs. opinions, use information in their own words, and give credit to original authors. These are the same skills professional researchers, journalists, and scientists use every day.</p>
+      </div>
+      <div class="about-card">
+        <h4>🧠 How This Site Helps</h4>
+        <p>Each section of Literacy Detectives is tailored to be readable and engaging for grades K–5. Concepts are broken into simple steps, supported by videos, real-world examples, guided activities, and a quiz — all aligned to the information literacy needs of early learners.</p>
+      </div>
+      <div class="about-card">
+        <h4>🏫 For Teachers & Caregivers</h4>
+        <p>This site can be used in the classroom or at home. Activities are designed to take 10–20 minutes each and can be completed independently or with adult guidance. All external links are vetted for safety and age-appropriateness.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="page" id="page-skills">
+  <div class="section">
+    <div class="sec-label">Core Skills</div>
+    <div class="sec-title">The 5-Step Detective Method 🔍</div>
+    <div class="sec-sub">Every time you look for information, follow these five steps. Real detectives always have a method!</div>
+    <div class="steps">
+      <div class="step" style="border-color:var(--teal)">
+        <div class="step-num">1</div>
+        <div style="flex:1">
+          <h4>Ask a Sharp Question</h4>
+          <p>Great detectives never search blindly. Before you look anything up, decide exactly what you need to know. Use the words <em>who, what, when, where, why,</em> or <em>how</em> to build a focused question.</p>
+          <div class="step-example">✏️ Instead of searching "dogs", try: "Why do dogs wag their tails?"</div>
+        </div>
+      </div>
+      <div class="step" style="border-color:#a855f7">
+        <div class="step-num" style="background:#a855f7">2</div>
+        <div style="flex:1">
+          <h4>Choose a Trustworthy Source</h4>
+          <p>Not all websites are equal. Look for sources made by experts, schools, libraries, museums, or well-known educational publishers. Ask a trusted adult if you are unsure whether a site is safe.</p>
+          <div class="step-example">✅ Good: Britannica Kids, National Geographic Kids, your school library<br>❌ Avoid: Random blogs, social media posts, sites with lots of pop-up ads</div>
+        </div>
+      </div>
+      <div class="step" style="border-color:var(--amber-dark)">
+        <div class="step-num" style="background:var(--amber-dark)">3</div>
+        <div style="flex:1">
+          <h4>Check the Facts</h4>
+          <p>A good detective never believes just one source. Check the same fact in at least two different trusted places. Ask: <em>Who wrote this? When was it published? Is it trying to sell me something?</em></p>
+          <div class="step-example">🕵️ Tip: If it sounds too amazing or too scary to be true, check it extra carefully!</div>
+        </div>
+      </div>
+      <div class="step" style="border-color:#10b981">
+        <div class="step-num" style="background:#10b981">4</div>
+        <div style="flex:1">
+          <h4>Use It In Your Own Words</h4>
+          <p>Copying and pasting is not learning! Read what you found, close it, and then write down what you remember in your own words. This is called <strong>paraphrasing</strong>, and it shows you truly understand the information.</p>
+          <div class="step-example">📝 Read → Close → Write from memory → Compare to check accuracy</div>
+        </div>
+      </div>
+      <div class="step" style="border-color:#f43f5e">
+        <div class="step-num" style="background:#f43f5e">5</div>
+        <div style="flex:1">
+          <h4>Give Credit (Cite Your Sources)</h4>
+          <p>When you use someone else's ideas or words, you must say where you found them. This is called a <strong>citation</strong>. It respects the author's work and helps other people find the same information.</p>
+          <div class="step-example">📌 Example: National Geographic Kids. (2023). Why Do Cats Purr? kids.nationalgeographic.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem">
+      <div class="sec-label">Advanced Strategy</div>
+      <div class="sec-title" style="font-size:1.3rem">The SIFT Method</div>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem">For older detectives in Grades 3–5, the SIFT method is used by librarians and journalists to quickly evaluate information. Developed by Mike Caulfield of Washington State University.</p>
+      <div class="sift-grid">
+        <div class="sift-card"><div class="sift-letter">S</div><div class="sift-word">Stop</div><div class="sift-desc">Pause before sharing. Don't react right away to exciting or upsetting info.</div></div>
+        <div class="sift-card"><div class="sift-letter">I</div><div class="sift-word">Investigate</div><div class="sift-desc">Who made this? Look up the source before you trust it.</div></div>
+        <div class="sift-card"><div class="sift-letter">F</div><div class="sift-word">Find Coverage</div><div class="sift-desc">Search for the same story on other trusted news or information sites.</div></div>
+        <div class="sift-card"><div class="sift-letter">T</div><div class="sift-word">Trace Claims</div><div class="sift-desc">Follow the original claim back to where it first appeared.</div></div>
+      </div>
+      <div class="cite-box"><p>Source: Caulfield, M. (2019). SIFT (The Four Moves). Hapgood. https://hapgood.us/2019/06/19/sift-the-four-moves/</p></div>
+    </div>
+
+    <div style="margin-top:2.5rem">
+      <div class="sec-label">Watch & Learn</div>
+      <div class="sec-title" style="font-size:1.3rem">Video Tutorials</div>
+      <div class="video-grid" style="margin-top:1rem">
+        <div>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/pLqv11ScGsQ" title="How to Search the Internet Safely" allowfullscreen></iframe>
+          </div>
+          <p class="video-caption">📹 "How to Search the Internet Safely for Kids" — Common Sense Education, YouTube.<br><em>Source: Common Sense Education. (2020). YouTube. https://youtu.be/pLqv11ScGsQ</em></p>
+        </div>
+        <div>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/q-Y-z6HmRgI" title="Fact vs Opinion" allowfullscreen></iframe>
+          </div>
+          <p class="video-caption">📹 "Fact vs. Opinion" — Flocabulary, YouTube.<br><em>Source: Flocabulary. (2019). Fact vs. Opinion. YouTube. https://youtu.be/q-Y-z6HmRgI</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="page" id="page-resources">
+  <div class="section">
+    <div class="sec-label">Curated for Grades K–5</div>
+    <div class="sec-title">Resource Library 📚</div>
+    <div class="sec-sub">All links below are external educational resources vetted for safety and age-appropriateness.</div>
+
+    <div style="font-weight:800;font-size:0.95rem;color:var(--navy);margin-bottom:0.75rem">🌐 Trusted Websites for Kids</div>
+    <div class="res-grid" style="margin-bottom:2rem">
+      <a class="res-card" href="https://kids.nationalgeographic.com" target="_blank">
+        <div class="res-ico bg-green">🌿</div>
+        <div><h4>National Geographic Kids</h4><p>Science, animals, nature, and geography by expert researchers.</p><span class="res-tag" style="background:#d1fae5;color:#065f46">Free · K–5</span></div>
+      </a>
+      <a class="res-card" href="https://kids.britannica.com" target="_blank">
+        <div class="res-ico bg-teal">📖</div>
+        <div><h4>Britannica Kids</h4><p>Award-winning encyclopedia fact-checked for children with citations on every article.</p><span class="res-tag" style="background:#e6f6f4;color:#0f6e56">Encyclopedia</span></div>
+      </a>
+      <a class="res-card" href="https://pbslearningmedia.org" target="_blank">
+        <div class="res-ico bg-amber">📺</div>
+        <div><h4>PBS LearningMedia</h4><p>Free videos, lessons, and interactives from America's trusted public broadcaster.</p><span class="res-tag" style="background:#fef9e7;color:#92400e">Videos · Free</span></div>
+      </a>
+      <a class="res-card" href="https://dkfindout.com" target="_blank">
+        <div class="res-ico bg-pink">🔬</div>
+        <div><h4>DK Find Out!</h4><p>Illustrated articles on science, history, geography, and more from DK Publishing.</p><span class="res-tag" style="background:#fde8f0;color:#9d174d">Illustrated</span></div>
+      </a>
+      <a class="res-card" href="https://www.factmonster.com" target="_blank">
+        <div class="res-ico bg-navy">⭐</div>
+        <div><h4>Fact Monster</h4><p>Kid-friendly almanac, encyclopedia, and atlas from Sandbox Learning.</p><span class="res-tag" style="background:#e8ecf1;color:#1a2e4a">Reference</span></div>
+      </a>
+      <a class="res-card" href="https://www.worldbookonline.com/kids" target="_blank">
+        <div class="res-ico bg-green">🌍</div>
+        <div><h4>World Book Kids</h4><p>Research database trusted by school libraries worldwide for young readers.</p><span class="res-tag" style="background:#e8f8f0;color:#065f46">Library Resource</span></div>
+      </a>
+    </div>
+
+    <div style="font-weight:800;font-size:0.95rem;color:var(--navy);margin-bottom:0.75rem">🎓 Guides & Tutorials from Libraries and Schools</div>
+    <div class="res-grid" style="margin-bottom:2rem">
+      <a class="res-card" href="https://www.commonsense.org/education/digital-citizenship" target="_blank">
+        <div class="res-ico bg-teal">💻</div>
+        <div><h4>Common Sense Media – Digital Citizenship</h4><p>Free K–12 curriculum on safe, responsible, and critical use of digital information.</p><span class="res-tag" style="background:#e6f6f4;color:#0f6e56">Free Curriculum</span></div>
+      </a>
+      <a class="res-card" href="https://checkology.org" target="_blank">
+        <div class="res-ico bg-amber">🕵️</div>
+        <div><h4>Checkology – News Literacy Project</h4><p>Interactive lessons on evaluating news and spotting misinformation from journalists.</p><span class="res-tag" style="background:#fef9e7;color:#92400e">Interactive</span></div>
+      </a>
+      <a class="res-card" href="https://guides.lib.umich.edu/c.php?g=282989" target="_blank">
+        <div class="res-ico bg-navy">🏛️</div>
+        <div><h4>University of Michigan – Evaluating Sources</h4><p>Step-by-step guide to evaluating source quality. Great for Grades 4–5.</p><span class="res-tag" style="background:#e8ecf1;color:#1a2e4a">Library Guide</span></div>
+      </a>
+      <a class="res-card" href="https://www.ala.org/advocacy/literacy/earlyliteracy" target="_blank">
+        <div class="res-ico bg-green">📗</div>
+        <div><h4>American Library Association – Early Literacy</h4><p>Research-backed early literacy resources from the leading US library organization.</p><span class="res-tag" style="background:#e8f8f0;color:#065f46">ALA Resource</span></div>
+      </a>
+    </div>
+
+    <div style="background:var(--cream);border-radius:var(--radius);padding:1.25rem 1.5rem;border:1.5px solid var(--border)">
+      <p style="font-size:0.78rem;color:var(--muted)"><strong>📌 Reference Note:</strong> All external links are provided for educational purposes. Websites were verified as age-appropriate for this project. Always supervise young children when browsing external websites.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+<div class="page" id="page-activities">
+  <div class="section">
+    <div class="sec-label">Hands-On Practice</div>
+    <div class="sec-title">Detective Activities ✏️</div>
+    <div class="sec-sub">These exercises let you practice your information literacy skills in real situations. Try them alone or with a classmate!</div>
+
+    <div class="activity-card">
+      <h4>🔍 Activity 1: True or False? (Grades K–2)</h4>
+      <p>Your teacher or parent will read you three "facts." Your job is to decide: which one might NOT be true? Then look it up together to check.</p>
+      <ul class="activity-steps">
+        <li>Listen to three statements read aloud by a grown-up.</li>
+        <li>Vote with a thumbs up (true) or thumbs down (false) for each one.</li>
+        <li>Together, look up each statement on Britannica Kids.</li>
+        <li>Celebrate when you catch a false one — you're a real detective!</li>
+      </ul>
+    </div>
+    <div class="activity-card">
+      <h4>🌐 Activity 2: Website Detective (Grades 2–4)</h4>
+      <p>Look at a website your teacher provides and answer these questions using what you've learned on this site.</p>
+      <ul class="activity-steps">
+        <li>Who wrote the information on this page? Is there an author listed?</li>
+        <li>When was the page last updated? Is it recent?</li>
+        <li>What is the purpose — to inform, sell, or entertain?</li>
+        <li>Can you find the same information on another trusted website?</li>
+        <li>Write one sentence saying whether you trust this source — and why.</li>
+      </ul>
+    </div>
+    <div class="activity-card">
+      <h4>📰 Activity 3: Fact vs. Opinion Sort (Grades 2–5)</h4>
+      <p>Read the statements below. Write each one on a sticky note and sort them into FACT or OPINION.</p>
+      <ul class="activity-steps">
+        <li>"Elephants are the largest land animals on Earth." → Fact or Opinion?</li>
+        <li>"Elephants are the most interesting animals." → Fact or Opinion?</li>
+        <li>"The Earth orbits the Sun once every 365 days." → Fact or Opinion?</li>
+        <li>"Science is the most fun subject in school." → Fact or Opinion?</li>
+        <li>Now write one fact and one opinion about YOUR favorite animal!</li>
+      </ul>
+    </div>
+    <div class="activity-card">
+      <h4>✍️ Activity 4: Mini Research Report (Grades 3–5)</h4>
+      <p>Choose an animal or place you are curious about. Use at least two sources from the Resource Library, then write a short paragraph in your own words.</p>
+      <ul class="activity-steps">
+        <li>Pick your topic (e.g., "giant pandas" or "the Amazon River").</li>
+        <li>Find two facts on National Geographic Kids or Britannica Kids.</li>
+        <li>Close both tabs and write your paragraph from memory.</li>
+        <li>At the bottom, write a citation for each website you used.</li>
+        <li>Share your paragraph with a classmate — did you pick the same facts?</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:1.5rem">
+      <div class="sec-label">Visual Learning</div>
+      <div class="sec-title" style="font-size:1.2rem">Fact vs. Opinion — In Pictures</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:1rem">
+        <div class="img-card">
+          <div class="img-placeholder" style="background:#dbeafe">📘<span style="font-size:0.85rem;color:#1e40af;font-weight:700">A FACT</span></div>
+          <div class="img-caption-box">
+            <h4>Facts Can Be Proven</h4>
+            <p>A fact is something true that can be checked. "There are 7 continents on Earth" is a fact — you can look it up in any atlas.</p>
+            <p class="img-credit">Illustration: original content created for Literacy Detectives, 2024.</p>
+          </div>
+        </div>
+        <div class="img-card">
+          <div class="img-placeholder" style="background:#fde8f0">💬<span style="font-size:0.85rem;color:#9d174d;font-weight:700">AN OPINION</span></div>
+          <div class="img-caption-box">
+            <h4>Opinions Are Personal Views</h4>
+            <p>"Summer is the best season" is an opinion — not everyone agrees, and it cannot be proven true or false.</p>
+            <p class="img-credit">Illustration: original content created for Literacy Detectives, 2024.</p>
+          </div>
+        </div>
+        <div class="img-card">
+          <div class="img-placeholder" style="background:#d1fae5">🔎<span style="font-size:0.85rem;color:#065f46;font-weight:700">CHECK IT!</span></div>
+          <div class="img-caption-box">
+            <h4>Always Verify Before Sharing</h4>
+            <p>Before you repeat a fact or share something online, take 60 seconds to check it on a trusted website.</p>
+            <p class="img-credit">Illustration: original content created for Literacy Detectives, 2024.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="page" id="page-quiz">
+  <div class="section">
+    <div class="sec-label">Interactive Assessment</div>
+    <div class="sec-title">Detective Quiz 🏅</div>
+    <div class="sec-sub">Test your information literacy skills! Answer all 6 questions to earn your Literacy Detective badge.</div>
+    <div class="quiz-wrap">
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-header">
+          <span class="quiz-badge" id="qLabel">CASE 1 OF 6</span>
+          <span style="font-size:0.8rem;color:var(--muted)" id="qScore">Score: 0</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="qBar" style="width:0%"></div></div>
+        <div class="quiz-emoji" id="qEmoji">🔍</div>
+        <div class="quiz-q" id="qText">Loading...</div>
+        <div class="quiz-opts" id="qOpts"></div>
+        <div class="quiz-feedback" id="qFeedback"></div>
+        <div class="quiz-nav" id="qNav">
+          <button class="btn btn-teal" id="qNext" onclick="nextQ()">Next Case →</button>
+        </div>
+      </div>
+      <div id="quizResult" style="display:none">
+        <div class="quiz-card quiz-score">
+          <div style="font-size:3rem;margin-bottom:0.5rem">🏅</div>
+          <span class="score-num" id="finalScore">0/6</span>
+          <p id="finalMsg">Great detective work!</p>
+          <div style="background:var(--cream);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1.5rem;text-align:left">
+            <div style="font-weight:800;font-size:0.88rem;color:var(--navy);margin-bottom:0.5rem">What You Practiced:</div>
+            <ul style="font-size:0.83rem;color:var(--muted);padding-left:1.2rem;line-height:1.8">
+              <li>Identifying reliable vs. unreliable sources</li>
+              <li>Distinguishing facts from opinions</li>
+              <li>Understanding how to cite sources</li>
+              <li>Recognizing misinformation strategies</li>
+              <li>Applying safe searching habits</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="restartQuiz()">Retry the Quiz 🔄</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>Literacy Detectives</strong> — An Information Literacy Website for Grades K–5</p>
+  <p style="margin-top:6px">Created to help young learners navigate, evaluate, and use information effectively. All external resources credited to their respective authors and institutions.</p>
+  <p style="margin-top:6px">SIFT Method: Caulfield, M. (2019). <a href="https://hapgood.us/2019/06/19/sift-the-four-moves/" target="_blank">hapgood.us</a> · Digital Citizenship: <a href="https://www.commonsense.org" target="_blank">Common Sense Media</a></p>
+</footer>
+
+<script>
+const questions=[
+  {emoji:"🌐",q:"You find an exciting headline: 'Scientists Discover Dragons Are Real!' What should a good detective do FIRST?",opts:["Share it immediately — it's too cool not to!","Check the same story on two other trusted websites before believing it.","Believe it because it's on the internet.","Ignore it — everything online is fake."],correct:1,good:"Exactly right! Real detectives always verify surprising claims on at least two trusted sources before sharing.",bad:"A Literacy Detective always checks surprising claims on trusted sources before sharing."},
+  {emoji:"📚",q:"Which of these is the BEST source for a school report on ocean animals?",opts:["A comment on a YouTube video","A random blog with lots of ads","Britannica Kids or National Geographic Kids","Your friend's social media post"],correct:2,good:"Great detective work! Expert-reviewed sources like Britannica Kids are the most trustworthy.",bad:"Trusted encyclopedias like Britannica Kids are fact-checked by experts and far more reliable."},
+  {emoji:"🤔",q:"Which sentence is a FACT?",opts:["Pizza is the most delicious food ever.","Dogs are better pets than cats.","The Earth travels around the Sun once every 365 days.","Summer is the best season."],correct:2,good:"Correct! A fact can be proven. The Earth's orbit is confirmed by scientists worldwide.",bad:"A fact must be provable. The Earth's orbit is confirmed by science — the others are opinions."},
+  {emoji:"✍️",q:"You used an idea from a library book in your project. What must you do?",opts:["Nothing — it's a library book, free to use.","Copy the whole paragraph — it's already perfect.","Write a citation giving credit to the author.","Delete the section so no one notices."],correct:2,good:"Well done! Always cite your sources. It gives credit and shows you are an honest researcher.",bad:"You must always give credit! A citation tells readers where information came from."},
+  {emoji:"🕵️",q:"In the SIFT method, what does the 'I' stand for?",opts:["Ignore the source if unsure","Investigate where the information comes from","Invent your own version of the facts","Immediately share it with friends"],correct:1,good:"Outstanding! 'I' stands for Investigate — look up who made the information before trusting it.",bad:"'I' stands for Investigate. Always look up who created the information before sharing."},
+  {emoji:"📰",q:"What is 'misinformation'?",opts:["Information that is very long and hard to read","Information that is false or inaccurate, sometimes shared by mistake","Information only found in libraries","Information written by famous authors"],correct:1,good:"Spot on! Misinformation is false or inaccurate information, sometimes shared by people who don't know it's wrong.",bad:"Misinformation means false or inaccurate information — even kind people can share it by accident!"}
+];
+
+let cur=0,score=0,answered=false;
+
+function loadQ(){
+  answered=false;
+  const q=questions[cur];
+  document.getElementById('qLabel').textContent='CASE '+(cur+1)+' OF '+questions.length;
+  document.getElementById('qScore').textContent='Score: '+score;
+  document.getElementById('qBar').style.width=((cur/questions.length)*100)+'%';
+  document.getElementById('qEmoji').textContent=q.emoji;
+  document.getElementById('qText').textContent=q.q;
+  const fb=document.getElementById('qFeedback');
+  fb.className='quiz-feedback';fb.textContent='';
+  document.getElementById('qNav').style.display='none';
+  document.getElementById('qNext').textContent=cur===questions.length-1?'See Results 🏅':'Next Case →';
+  const opts=document.getElementById('qOpts');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='quiz-opt';b.textContent=o;
+    b.onclick=()=>pick(i);
+    opts.appendChild(b);
+  });
+}
+
+function pick(i){
+  if(answered)return;
+  answered=true;
+  const q=questions[cur];
+  const btns=document.querySelectorAll('.quiz-opt');
+  btns.forEach((b,idx)=>{
+    if(idx===q.correct)b.classList.add('correct');
+    else if(idx===i&&i!==q.correct)b.classList.add('wrong');
+    b.onclick=null;
+  });
+  const correct=i===q.correct;
+  if(correct)score++;
+  const fb=document.getElementById('qFeedback');
+  fb.textContent=(correct?'🎉 ':'❌ ')+(correct?q.good:q.bad);
+  fb.className='quiz-feedback show '+(correct?'good':'bad');
+  document.getElementById('qScore').textContent='Score: '+score;
+  document.getElementById('qNav').style.display='block';
+}
+
+function nextQ(){
+  cur++;
+  if(cur>=questions.length){showResult();return;}
+  loadQ();
+}
+
+function showResult(){
+  document.getElementById('quizCard').style.display='none';
+  document.getElementById('quizResult').style.display='block';
+  document.getElementById('finalScore').textContent=score+'/'+questions.length;
+  let msg='';
+  if(score===6)msg='🌟 Perfect score! You are a Master Literacy Detective!';
+  else if(score>=4)msg='🕵️ Great work, Detective! Review the Skills page to get even sharper.';
+  else msg='Keep practicing! Visit the Skills and Activities pages to build your detective powers.';
+  document.getElementById('finalMsg').textContent=msg;
+}
+
+function restartQuiz(){
+  cur=0;score=0;
+  document.getElementById('quizCard').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  loadQ();
+}
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  if(name==='quiz'){cur=0;score=0;document.getElementById('quizCard').style.display='block';document.getElementById('quizResult').style.display='none';loadQ();}
+  window.scrollTo(0,0);
+}
+
+loadQ();
+</script>
+</body>
+</html>
